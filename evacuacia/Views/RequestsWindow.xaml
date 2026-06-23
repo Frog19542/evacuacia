@@ -1,0 +1,97 @@
+﻿<Window x:Class="evacuacia.RequestsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заявки на эвакуацию" 
+        Height="700" Width="1200"
+        WindowStartupLocation="CenterOwner"
+        Loaded="Window_Loaded">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="ЗАЯВКИ НА ЭВАКУАЦИЮ" 
+                       FontSize="20" 
+                       FontWeight="Bold" 
+                       Foreground="#2C3E50"
+                       Margin="0,0,0,10"/>
+
+            <WrapPanel>
+                <Button Content="➕ Новая заявка" 
+                        Click="AddRequest_Click"
+                        Background="#27AE60"
+                        Foreground="White"
+                        Padding="10,5"
+                        Margin="0,0,5,0"/>
+
+                <Button Content="🔄 Обновить" 
+                        Click="Refresh_Click"
+                        Background="#3498DB"
+                        Foreground="White"
+                        Padding="10,5"
+                        Margin="5,0"/>
+                <Button Content="🗑 Удалить заявку" Click="DeleteRequest_Click" Background="#E74C3C" Foreground="White" Padding="10,5" Margin="5,0"/>
+                <Button Content="🧾 Выставить счёт" Click="ShowInvoice_Click" Background="#9B59B6" Foreground="White" Padding="10,5" Margin="5,0"/>
+
+                <TextBox x:Name="SearchTextBox" 
+                         Width="200" 
+                         Padding="5" 
+                         Margin="20,0,0,0"
+                         TextChanged="SearchTextBox_TextChanged"/>
+                <TextBlock Text="Поиск по номеру или клиенту" 
+                           VerticalAlignment="Center"
+                           Margin="5,0,0,0"
+                           Foreground="#7F8C8D"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" 
+                  x:Name="RequestsDataGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  MouseDoubleClick="RequestsDataGrid_MouseDoubleClick"
+                  Background="White"
+                  BorderBrush="#BDC3C7"
+                  BorderThickness="1">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="№ заявки" Binding="{Binding RequestNumber}" Width="120"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding CreatedDatetime, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="130"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding Client.FullName}" Width="150"/>
+                <DataGridTextColumn Header="Телефон" Binding="{Binding Client.Phone}" Width="120"/>
+                <DataGridTextColumn Header="ТС" Binding="{Binding Vehicle.FullName}" Width="150"/>
+                <DataGridTextColumn Header="Госномер" Binding="{Binding Vehicle.LicensePlate}" Width="100"/>
+                <DataGridTemplateColumn Header="Статус" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding RequestStatus.StatusColor}" 
+                                    CornerRadius="3" 
+                                    Padding="3">
+                                <TextBlock Text="{Binding RequestStatus.StatusName}" 
+                                           Foreground="White"
+                                           HorizontalAlignment="Center"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="80"/>
+                <DataGridTextColumn Header="Эвакуатор" Binding="{Binding TowTruck.LicensePlate}" Width="100"/>
+                <DataGridTextColumn Header="Расстояние" Binding="{Binding DistanceKm, StringFormat={}{0} км}" Width="80"/>
+                <DataGridTextColumn Header="Адрес погрузки" Binding="{Binding PickupAddress}" Width="200"/>
+                <DataGridTextColumn Header="Адрес доставки" Binding="{Binding DeliveryAddress}" Width="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StatusBar Grid.Row="2" Margin="0,10,0,0">
+            <StatusBarItem HorizontalAlignment="Right">
+                <Button Content="Закрыть" Click="Close_Click" Padding="10,2"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

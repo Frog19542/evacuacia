@@ -1,0 +1,88 @@
+﻿<Window x:Class="evacuacia.Windows.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отчеты и статистика" 
+        Height="600" Width="1000"
+        WindowStartupLocation="CenterOwner"
+        Loaded="Window_Loaded">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="ОТЧЕТЫ И СТАТИСТИКА" 
+                       FontSize="20" 
+                       FontWeight="Bold" 
+                       Foreground="#2C3E50"
+                       Margin="0,0,0,10"/>
+        </StackPanel>
+
+        <TabControl Grid.Row="1">
+            <!-- Активные заявки (View) -->
+            <TabItem Header="Активные заявки">
+                <DataGrid x:Name="ActiveRequestsGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+
+            <!-- Статистика по эвакуаторам -->
+            <TabItem Header="Статистика эвакуаторов">
+                <DataGrid x:Name="TowTruckStatsGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+
+            <!-- Детали клиентов -->
+            <TabItem Header="Детали клиентов">
+                <DataGrid x:Name="ClientDetailsGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+
+            <!-- Финансовый отчет -->
+            <TabItem Header="Финансовый отчет">
+                <DataGrid x:Name="FinancialReportGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+
+            <!-- История заявок -->
+            <TabItem Header="История статусов">
+                <DataGrid x:Name="RequestTimelineGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+
+            <!-- Загруженность стоянок -->
+            <TabItem Header="Загруженность стоянок">
+                <DataGrid x:Name="StorageOccupancyGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+
+            <!-- Статистика по причинам -->
+            <TabItem Header="Причины эвакуации">
+                <DataGrid x:Name="ReasonStatsGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+
+            <!-- Ежедневная статистика -->
+            <TabItem Header="Ежедневная статистика">
+                <DataGrid x:Name="DailyStatsGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+
+            <!-- Эффективность водителей -->
+            <TabItem Header="Эффективность водителей">
+                <DataGrid x:Name="DriverPerformanceGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+
+            <!-- Популярность услуг -->
+            <TabItem Header="Популярность услуг">
+                <DataGrid x:Name="ServicePopularityGrid"  
+                          IsReadOnly="True"/>
+            </TabItem>
+        </TabControl>
+        <StatusBarItem Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Button Content="Закрыть" Click="Close_Click" Padding="10,2"/>
+        </StatusBarItem>
+    </Grid>
+</Window>
